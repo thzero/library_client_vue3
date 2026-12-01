@@ -87,3 +87,43 @@ describe('handleError', () => {
 		expect(() => LibraryClientVueUtility.handleError(null, null, { errors: [ required('x') ] })).not.toThrow();
 	});
 });
+
+describe('safeUrl', () => {
+	it.each([
+		[ 'https://example.com/a?b=c', 'https://example.com/a?b=c' ],
+		[ 'http://example.com', 'http://example.com/' ],
+		[ '/privacy', '/privacy' ]
+	])('keeps %s', (value, expected) => {
+		expect(LibraryClientVueUtility.safeUrl(value)).toBe(expected);
+	});
+
+	it.each([
+		'javascript:alert(1)',
+		' JavaScript:alert(1)',
+		'data:text/html,<script>alert(1)</script>',
+		'vbscript:x',
+		'//evil.example.com',
+		'/\\evil.example.com',
+		'relative/path',
+		'',
+		null,
+		undefined,
+		42
+	])('drops %s', (value) => {
+		expect(LibraryClientVueUtility.safeUrl(value)).toBeUndefined();
+	});
+});
+
+describe('sanitizeHtml', () => {
+	it('keeps markup and drops script', () => {
+		const html = LibraryClientVueUtility.sanitizeHtml('Delete <b>x</b>?<img src=x onerror="alert(1)"><a href="javascript:alert(1)">y</a><script>alert(1)</script>');
+
+		expect(html).toContain('<b>x</b>');
+		expect(html).not.toMatch(/onerror|javascript:|<script/i);
+	});
+
+	it('passes empty values through', () => {
+		expect(LibraryClientVueUtility.sanitizeHtml(null)).toBeNull();
+		expect(LibraryClientVueUtility.sanitizeHtml('')).toBe('');
+	});
+});

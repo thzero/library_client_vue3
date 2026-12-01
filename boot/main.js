@@ -5,6 +5,21 @@ import LibraryCommonUtility from '@thzero/library_common/utility/index';
 
 import {} from '@thzero/library_common/utility/string';
 
+function sameOriginPath(value) {
+	if ((typeof value !== 'string') || !value)
+		return null;
+
+	try {
+		const url = new URL(value, window.location.origin);
+		if (url.origin !== window.location.origin)
+			return null;
+		return url.pathname + url.search + url.hash;
+	}
+	catch {
+		return null;
+	}
+}
+
 async function start(appComponent, router, storeRequest, bootFiles, starter, options) {
 	const framework = createApp(appComponent);
 
@@ -128,8 +143,9 @@ async function start(appComponent, router, storeRequest, bootFiles, starter, opt
 				}
 			}
 			catch (err) {
-				if (err && err.url) {
-					window.location.href = err.url;
+				const redirect = sameOriginPath(err ? err.url : null);
+				if (redirect) {
+					window.location.href = redirect;
 					return;
 				}
 
