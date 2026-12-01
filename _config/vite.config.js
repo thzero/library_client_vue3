@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath, URL } from 'node:url'
+import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 
 // Utilities
 import { defineConfig } from 'vite'
@@ -24,25 +24,32 @@ if (config) {
 console.log('vue.config._CONFIG_ENV', configEnv);
 
 const dir = path.join(__dirname, 'node_modules', '@thzero');
-const dirs = fs.readdirSync(dir);
+const openSourceKeys = [ 'category', 'name', 'url', 'licenseName', 'licenseUrl' ];
+const openSourceEntry = (entry) => Object.fromEntries(openSourceKeys.filter((key) => typeof entry[key] === 'string').map((key) => [ key, entry[key] ]));
 
 console.log('\tOpenSource...');
 
-let file;
 const items = [];
-let data;
-for (const item of dirs) {
+for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+  if (!item.isDirectory() && !item.isSymbolicLink())
+    continue;
+
+  const file = path.join(dir, item.name, 'openSource.js');
   try {
-    file = path.join(dir, item, 'openSource.js');
     console.log(`\t${file}...`);
     if (!fs.existsSync(file)) {
       console.log('\t...not found.');
       continue;
     }
 
-    data = fs.readFileSync(file, { encoding: 'utf8', flag: 'r' });
-    // items.push(['@thzero', item, 'openSource.js'].join('/'));
-    items.push(data.replace('export default', ''));
+    const module = await import(pathToFileURL(file).href);
+    const data = (typeof module.default === 'function') ? module.default() : module.default;
+    if (!Array.isArray(data)) {
+      console.log('\t...not a list.');
+      continue;
+    }
+
+    items.push(data.filter((entry) => entry && (typeof entry === 'object')).map(openSourceEntry));
     console.log('\t...processed.');
   }
   catch (err) {
@@ -51,7 +58,8 @@ for (const item of dirs) {
 }
 
 try {
-  const openSourceJs = `/* eslint-disable */\n/* GENERATED FILE - DO NOT EDIT */\nexport function useDependenciesClientBase () { return [ ${items.join(`, `)} ]; }`;
+  const lists = items.map((list) => `() => (${JSON.stringify(list)})`);
+  const openSourceJs = `/* eslint-disable */\n/* GENERATED FILE - DO NOT EDIT */\nexport function useDependenciesClientBase () { return [ ${lists.join(', ')} ]; }`;
   fs.writeFileSync(path.join(__dirname, 'src', 'openSource.js'), openSourceJs);
 } catch (err) {
   console.log(err);

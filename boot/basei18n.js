@@ -11,6 +11,8 @@ class Vuei18nBaseBoot extends i18nBaseBoot {
 		// Set i18n instance on app
 		let options = {
 			locale: 'en-us',
+			escapeParameter: true,
+			escapeParameterHtml: true,
 			fallbackLocale: 'en',
 			messages: this._initMessages(), // messages,
 			missingWarn: false,

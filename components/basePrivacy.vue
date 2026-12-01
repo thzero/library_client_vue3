@@ -3,7 +3,15 @@ import { computed } from 'vue';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
 
+import LibraryClientVueUtility from '../utility/index';
+
 import { useBaseComponent } from './base';
+
+const markdownText = (value) => String(value)
+	.replace(/&/g, '&amp;')
+	.replace(/</g, '&lt;')
+	.replace(/>/g, '&gt;')
+	.replace(/[\\`*_[\]()!#|~]/g, '\\$&');
 
 export function useBasePrivacyComponent(props, context, options) {
 	const {
@@ -28,10 +36,13 @@ export function useBasePrivacyComponent(props, context, options) {
 		if (options && options.urlTitle)
 			urlTitle = options.urlTitle;
 		let link = null;
-		if (urlTitle)
-			link = `<a href="${url}">${urlTitle}</a>`;
+		if (urlTitle) {
+			const title = markdownText(urlTitle);
+			const href = LibraryClientVueUtility.safeUrl(url);
+			link = href ? `[${title}](${href.replace(/[ ()<>]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)})` : title;
+		}
 
-		return LibraryClientUtility.$trans.t('strings.privacy.text1', { title: LibraryClientUtility.$trans.t('titles.application'), url: link });
+		return LibraryClientUtility.$trans.t('strings.privacy.text1', { title: markdownText(LibraryClientUtility.$trans.t('titles.application')), url: link }, { escapeParameter: false });
 	});
 
 	return {

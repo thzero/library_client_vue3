@@ -20,7 +20,7 @@ export function useBaseAppComponent(props, context, options) {
 
 	LibraryClientUtility.$EventBus.on('auth-refresh', async (user) => {
 		const correlationIdI = correlationId();
-		logger.debug('useBaseAppComponent', 'created', 'auth-refresh', user, correlationIdI);
+		logger.debug('useBaseAppComponent', 'created', 'auth-refresh', user ? (user.id || user.uid) : null, correlationIdI);
 		// const items = await initialize(correlationIdI);
 		// if (!items)
 		// 	return;

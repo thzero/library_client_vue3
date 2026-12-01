@@ -281,3 +281,27 @@ describe('useBaseSettingsComponent', () => {
 		}
 	});
 });
+
+describe('useBasePrivacyComponent', () => {
+	const privacy = async (options) => {
+		LibraryClientUtility.$trans = {
+			t: (key, params = {}) => (key === 'strings.privacy.text1' ? 'The {url} site, {title}.' : 'App').replace(/\{(\w+)\}/g, (m, name) => params[name] ?? m)
+		};
+		const { useBasePrivacyComponent } = await import('../components/basePrivacy');
+		const { api } = mountComposable(useBasePrivacyComponent, { options });
+		return api.privacyMarkup.value;
+	};
+
+	it('links to the url as markdown', async () => {
+		expect(await privacy({ url: 'https://example.com/a b', urlTitle: 'Example' })).toBe('The [Example](https://example.com/a%20b) site, App.');
+		expect(await privacy({ url: '/a(b)', urlTitle: 'Example' })).toBe('The [Example](/a%28b%29) site, App.');
+	});
+
+	it('drops a url that is not http, https or a path', async () => {
+		expect(await privacy({ url: 'javascript:alert(1)', urlTitle: 'Example' })).toBe('The Example site, App.');
+	});
+
+	it('escapes html and markdown in the title', async () => {
+		expect(await privacy({ url: '/', urlTitle: '<img src=x onerror=alert(1)>](javascript:x)' })).toBe('The [&lt;img src=x onerror=alert\\(1\\)&gt;\\]\\(javascript:x\\)](/) site, App.');
+	});
+});

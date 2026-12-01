@@ -1,6 +1,8 @@
 <script>
 import { computed } from 'vue';
 
+import LibraryClientVueUtility from '../utility/index';
+
 import { useBaseComponent } from './base';
 
 export function useBaseCopyrightComponent(props, context) {
@@ -21,7 +23,7 @@ export function useBaseCopyrightComponent(props, context) {
 		return props.modelValue &&  props.modelValue.client && props.modelValue.client.author ? props.modelValue.client.author : '';
 	});
 	const authorUrl = computed(() => {
-		return props.modelValue &&  props.modelValue.client && props.modelValue.client.author_url ? props.modelValue.client.author_url : '';
+		return props.modelValue &&  props.modelValue.client ? LibraryClientVueUtility.safeUrl(props.modelValue.client.author_url) : undefined;
 	});
 	const copyright = computed(() => {
 		return props.modelValue &&  props.modelValue.client && props.modelValue.client.copyright ? props.modelValue.client.copyright : '';
@@ -30,7 +32,7 @@ export function useBaseCopyrightComponent(props, context) {
 		return props.modelValue &&  props.modelValue.client && props.modelValue.client.author;
 	});
 	const hasAuthorUrl = computed(() => {
-		return props.modelValue &&  props.modelValue.client && props.modelValue.client.author_url && props.modelValue.client.author_url;
+		return !!authorUrl.value;
 	});
 	const hasCopyright = computed(() => {
 		return props.modelValue &&  props.modelValue.client && props.modelValue.client.copyright && props.modelValue.client.author;

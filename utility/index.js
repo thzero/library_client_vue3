@@ -1,3 +1,5 @@
+import DOMPurify from 'dompurify';
+
 import Constants from '../constants';
 import LibraryClientConstants from '@thzero/library_client/constants';
 import LibraryCommonConstants from '@thzero/library_common/constants';
@@ -49,7 +51,7 @@ class LibraryClientVueUtility {
 			keys.push(`${Constants.ErrorCodes.Suffix}.${error.type}`);
 		for (const key of keys) {
 			if (LibraryClientVueUtility._translationExists(key))
-				return { message: LibraryClientUtility.$trans.t(key, { field: LibraryClientVueUtility._fieldName(error.field), ...messageParams }), field };
+				return { message: LibraryClientUtility.$trans.t(key, { field: LibraryClientVueUtility._fieldName(error.field), ...messageParams }, { escapeParameter: false }), field };
 		}
 		if (!String.isNullOrEmpty(error.message))
 			return { message: error.message, field };
@@ -158,6 +160,34 @@ class LibraryClientVueUtility {
 		const high = 100000000000;
 		const low = 0;
 		return Math.floor(Math.random() * (high - low) + low);
+	}
+
+	// An absolute http or https URL, or a path on this origin; anything else,
+	// javascript: and data: included, is undefined so Vue drops the attribute.
+	static safeUrl(value) {
+		if ((typeof value !== 'string') || String.isNullOrEmpty(value.trim()))
+			return undefined;
+
+		value = value.trim();
+		if (/^\/(?![/\\])/.test(value))
+			return value;
+
+		try {
+			const url = new URL(value);
+			if ((url.protocol === 'http:') || (url.protocol === 'https:'))
+				return url.href;
+		}
+		catch {
+			return undefined;
+		}
+		return undefined;
+	}
+
+	static sanitizeHtml(value) {
+		if (String.isNullOrEmpty(value))
+			return value;
+
+		return DOMPurify.sanitize(value, { USE_PROFILES: { html: true } });
 	}
 
 	static selectBlank(array, prompt) {
