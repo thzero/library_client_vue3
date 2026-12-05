@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import LibraryClientConstants from '@thzero/library_client/constants';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
 
 import { useBaseComponent } from '../base';
 
@@ -33,7 +34,7 @@ export function useBaseMarkdownComponent(props, context, options) {
 
 		const correlationIdI = correlationId();
 		const results = serviceMarkup.render(correlationIdI, props.modelValue);
-		return serviceMarkup.trimResults(correlationIdI, results);
+		return LibraryClientVueUtility.sanitizeMarkup(serviceMarkup.trimResults(correlationIdI, results));
 	});
 
 	return {

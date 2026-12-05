@@ -4,6 +4,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import LibraryClientConstants from '@thzero/library_client/constants';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
 
 import { useBaseComponent } from './base';
 
@@ -34,7 +35,7 @@ export function useDisplayDialogBaseComponent(props, context, options) {
 		if (!props.markup)
 			return null;
 		const correlationIdI = correlationId();
-		return serviceMarkup.trimResults(correlationIdI, serviceMarkup.render(correlationIdI, props.markup));
+		return LibraryClientVueUtility.sanitizeMarkup(serviceMarkup.trimResults(correlationIdI, serviceMarkup.render(correlationIdI, props.markup)));
 	});
 	const scrollableI = computed(() => {
 		return props.scrollable ? 'scrollable' : '';

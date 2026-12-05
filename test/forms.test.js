@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { flushPromises } from '@vue/test-utils';
 
@@ -160,6 +160,19 @@ describe('useBaseFormDialogControlComponent', () => {
 		expect(api.buttonCancelDisabled.value).toBe(true);
 		expect(api.buttonClearDisabled.value).toBe(true);
 		expect(api.buttonDeleteDisabled.value).toBe(true);
+	});
+
+	it('stops listening for Escape when unmounted while open', async () => {
+		const add = vi.spyOn(window, 'addEventListener');
+		const remove = vi.spyOn(window, 'removeEventListener');
+		const { wrapper } = await opened();
+		const listener = add.mock.calls.find(([ type ]) => type === 'keydown')[1];
+
+		wrapper.unmount();
+
+		expect(remove).toHaveBeenCalledWith('keydown', listener);
+		add.mockRestore();
+		remove.mockRestore();
 	});
 
 	it('notifies on reset only when asked', async () => {

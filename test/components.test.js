@@ -280,6 +280,45 @@ describe('useBaseSettingsComponent', () => {
 			delete services[LibraryClientConstants.InjectorKeys.SERVICE_STORE];
 		}
 	});
+
+	it('keeps the loaded gamer tag and stops following the display once unmounted', async () => {
+		services[LibraryClientConstants.InjectorKeys.SERVICE_STORE] = { user: null, getters: { user: { getUserSettings: () => ({ gamerTag: 'saved', gamerTagDisplay: 'shown name' }) } } };
+		try {
+			const { useBaseSettingsComponent } = await import('../components/baseSettings');
+			const { wrapper, api } = mountComposable(useBaseSettingsComponent, { options: {} });
+			api.resetAdditionalI('id');
+			api.resetAdditionalI('id');
+			await flushPromises();
+			expect(api.gamerTag.value).toBe('saved');
+
+			api.gamerTagDisplay.value = 'new name';
+			await flushPromises();
+			expect(api.gamerTag.value).toBe('new_name');
+
+			wrapper.unmount();
+			api.gamerTagDisplay.value = 'after unmount';
+			await flushPromises();
+			expect(api.gamerTag.value).toBe('new_name');
+		}
+		finally {
+			delete services[LibraryClientConstants.InjectorKeys.SERVICE_STORE];
+		}
+	});
+});
+
+describe('useBaseAppComponent', () => {
+	it('stops listening for auth-refresh when unmounted', async () => {
+		LibraryClientUtility.$EventBus = mitt();
+		const { useBaseAppComponent } = await import('../components/baseApp');
+
+		const { wrapper } = mountComposable(useBaseAppComponent);
+		await flushPromises();
+		expect(LibraryClientUtility.$EventBus.all.get('auth-refresh')).toHaveLength(1);
+
+		wrapper.unmount();
+
+		expect(LibraryClientUtility.$EventBus.all.get('auth-refresh') ?? []).toHaveLength(0);
+	});
 });
 
 describe('useBasePrivacyComponent', () => {

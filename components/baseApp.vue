@@ -1,5 +1,5 @@
 <script>
-import { onMounted } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
 
@@ -18,13 +18,18 @@ export function useBaseAppComponent(props, context, options) {
 		success
 	} = useBaseComponent(props, context, options);
 
-	LibraryClientUtility.$EventBus.on('auth-refresh', async (user) => {
+	const onAuthRefresh = async (user) => {
 		const correlationIdI = correlationId();
 		logger.debug('useBaseAppComponent', 'created', 'auth-refresh', user ? (user.id || user.uid) : null, correlationIdI);
 		// const items = await initialize(correlationIdI);
 		// if (!items)
 		// 	return;
 		// await Promise.all(items);
+	};
+	LibraryClientUtility.$EventBus.on('auth-refresh', onAuthRefresh);
+
+	onUnmounted(() => {
+		LibraryClientUtility.$EventBus.off('auth-refresh', onAuthRefresh);
 	});
 
 	onMounted(async () => {
