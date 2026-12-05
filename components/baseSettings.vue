@@ -39,7 +39,7 @@ export function useBaseSettingsComponent(props, context, options) {
 	const fab = ref(false);
 	const requestReset = ref(0);
 
-	let gamerTagDisplayWatcher = null;
+	let loading = false;
 
 	const hasPicture = computed(() => {
 		return (serviceStore.user != null && serviceStore.user.external != null && !String.isNullOrEmpty(serviceStore.user.external.picture));
@@ -86,12 +86,9 @@ export function useBaseSettingsComponent(props, context, options) {
 	};
 	const resetAdditionalI = (correlationId) =>  {
 		try {
-			if (gamerTagDisplayWatcher)
-				gamerTagDisplayWatcher();
-			gamerTagDisplayWatcher = null;
+			loading = true;
 
 			const settings = serviceStore.getters.user.getUserSettings();
-			// load display first, so watch doesn't overwrite it...
 			gamerTagDisplay.value = !String.isNullOrEmpty(settings.gamerTagDisplay) ? settings.gamerTagDisplay : '';
 			gamerTag.value = !String.isNullOrEmpty(settings.gamerTag) ? settings.gamerTag : '';
 			if (String.isNullOrEmpty(settings.gamerTag))
@@ -100,11 +97,7 @@ export function useBaseSettingsComponent(props, context, options) {
 			return settings;
 		}
 		finally {
-			gamerTagDisplayWatcher = watch(() => gamerTagDisplay.value,
-				(value, prev) => {
-					gamerTag.value = toGamerTag(gamerTagDisplay.value);
-				}
-			);
+			loading = false;
 		}
 	};
 	const toGamerTag = (tag) => {
@@ -118,6 +111,15 @@ export function useBaseSettingsComponent(props, context, options) {
 			tag = options.toGamerTagAdditional(tag);
 		return tag;
 	};
+
+	watch(() => gamerTagDisplay.value,
+		(value) => {
+			if (loading)
+				return;
+			gamerTag.value = toGamerTag(value);
+		},
+		{ flush: 'sync' }
+	);
 
 	onMounted(async () => {
 		if (options && LibraryCommonUtility.isObject(options) && options.formRef && options.formRef.value)

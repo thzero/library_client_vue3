@@ -1,5 +1,5 @@
 <script>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
 import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
@@ -262,6 +262,10 @@ export function useBaseFormDialogControlComponent(props, context, options) {
 		onResize();
 
 		resetFormValidation(correlationId());
+	});
+
+	onBeforeUnmount(() => {
+		window.removeEventListener('keydown', onKeydown);
 	});
 
 	watch(() => props.signal,

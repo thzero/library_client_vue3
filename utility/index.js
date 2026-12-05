@@ -183,11 +183,15 @@ class LibraryClientVueUtility {
 		return undefined;
 	}
 
-	static sanitizeHtml(value) {
+	static sanitizeHtml(value, options) {
 		if (String.isNullOrEmpty(value))
 			return value;
 
-		return DOMPurify.sanitize(value, { USE_PROFILES: { html: true } });
+		return DOMPurify.sanitize(value, { USE_PROFILES: { html: true }, ...options });
+	}
+
+	static sanitizeMarkup(value) {
+		return LibraryClientVueUtility.sanitizeHtml(value, { ADD_ATTR: [ 'target' ] });
 	}
 
 	static selectBlank(array, prompt) {

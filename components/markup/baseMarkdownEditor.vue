@@ -2,6 +2,7 @@
 import LibraryClientConstants from '@thzero/library_client/constants';
 
 import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
 import LibraryCommonUtility from '@thzero/library_common/utility';
 
 // Vue3 Options-API port of the former baseMarkdownEditor. VtMarkdownEditor extends this and renders
@@ -27,7 +28,7 @@ export default {
 	computed: {
 		preview() {
 			const correlationId = LibraryCommonUtility.correlationId();
-			return this._serviceMarkup.trimResults(correlationId, this._serviceMarkup.render(correlationId, this.innerValue ? this.innerValue : ''));
+			return LibraryClientVueUtility.sanitizeMarkup(this._serviceMarkup.trimResults(correlationId, this._serviceMarkup.render(correlationId, this.innerValue ? this.innerValue : '')));
 		}
 	},
 	watch: {
