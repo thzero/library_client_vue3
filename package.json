@@ -1,11 +1,11 @@
 {
   "name": "@thzero/library_client_vue3",
   "type": "module",
-  "version": "0.19.21",
+  "version": "0.19.22",
   "version_major": 0,
   "version_minor": 19,
-  "version_patch": 21,
-  "version_date": "12/17/2026",
+  "version_patch": 22,
+  "version_date": "12/18/2026",
   "description": "An opinionated library of common functionality to bootstrap a VueJs based SPA application.",
   "author": "thZero",
   "author_url": "https://www.thzero.com",
@@ -34,10 +34,10 @@
     "@vuelidate/validators": "^2.0.4",
     "dompurify": "^3.5.1",
     "mitt": "^3.0.1",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-cookie-comply": "^0.0.3",
     "vue-i18n": "^11.5.2",
-    "vue-router": "^5.7.2",
+    "vue-router": "^5.7.5",
     "vue-scrollto": "^2.20.0",
     "vue3-async-computed": "^3.0.0"
   },
@@ -45,7 +45,7 @@
     "vuetify": "^4"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "@vue/test-utils": "^2.6.0",
