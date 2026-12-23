@@ -1,9 +1,9 @@
 <script>
 import { computed, onMounted, ref, watch } from 'vue';
 
-import LibraryCommonUtility from '@thzero/library_common/utility/index';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useBaseEditComponent } from './baseEdit';
+import { useBaseEditComponent } from './baseEdit.vue';
 
 export function useBaseControlEditComponent(props, context, options) {
 	const {

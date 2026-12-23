@@ -2,14 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { nextTick } from 'vue';
 
-import { useBaseConfirmationDialogComponent } from '../components/baseConfirmationDialogComponent';
-import { baseConfirmationDialogProps } from '../components/baseConfirmationDialogProps';
-import { useDisplayDialogBaseComponent } from '../components/baseDisplayDialog';
-import { baseDisplayDialogBaseProps } from '../components/baseDisplayDialogProps';
+import { useBaseConfirmationDialogComponent } from '../components/baseConfirmationDialogComponent.vue';
+import { baseConfirmationDialogProps } from '../components/baseConfirmationDialogProps.js';
+import { useDisplayDialogBaseComponent } from '../components/baseDisplayDialog.vue';
+import { baseDisplayDialogBaseProps } from '../components/baseDisplayDialogProps.js';
 
-import { mountComposable, services } from './mount';
+import { mountComposable, services } from './mount.js';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
 const displayDialog = (attrs = {}, options) => mountComposable(useDisplayDialogBaseComponent, {
 	props: baseDisplayDialogBaseProps,

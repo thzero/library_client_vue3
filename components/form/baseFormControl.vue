@@ -1,14 +1,14 @@
 <script>
 import { computed, onMounted, ref, watch } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useBaseEditComponent } from '@thzero/library_client_vue3/components/baseEdit';
-import { useNotify } from '@thzero/library_client_vue3/components/notify';
+import { useBaseEditComponent } from '@thzero/library_client_vue3/components/baseEdit.vue';
+import { useNotify } from '@thzero/library_client_vue3/components/notify.vue';
 
-import DialogSupport from '@thzero/library_client_vue3/components/support/dialog';
+import DialogSupport from '@thzero/library_client_vue3/components/support/dialog.js';
 
 export function useBaseFormControlComponent(props, context, options) {
 	const {

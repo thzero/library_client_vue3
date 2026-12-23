@@ -1,7 +1,7 @@
 <script>
 import { computed } from 'vue';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseVersionComponent(props, context) {
 	const {

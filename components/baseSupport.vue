@@ -1,5 +1,5 @@
 <script>
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseSupportComponent(props, context, options) {
 	const {

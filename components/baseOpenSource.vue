@@ -1,12 +1,12 @@
 <script>
 import { onMounted, ref } from 'vue';
 
-import LibraryConstants from '@thzero/library_client/constants';
+import LibraryConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseOpenSourceComponent(props, context, options) {
 	const {

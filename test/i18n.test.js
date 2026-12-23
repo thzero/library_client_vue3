@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import Vuei18nBaseBoot from '../boot/basei18n';
+import Vuei18nBaseBoot from '../boot/basei18n.js';
 
 class TestBoot extends Vuei18nBaseBoot {
 	_initMessages() {

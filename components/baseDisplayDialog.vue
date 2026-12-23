@@ -1,12 +1,12 @@
 <script>
 import { computed, onMounted, ref, watch } from 'vue';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryClientVueUtility from '@thzero/library_client_vue3/utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useDisplayDialogBaseComponent(props, context, options) {
 	const {

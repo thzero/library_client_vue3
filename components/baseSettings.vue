@@ -1,14 +1,14 @@
 <script>
 import { computed, onMounted, ref, watch } from 'vue';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import Response from '@thzero/library_common/response';
+import Response from '@thzero/library_common/response/index.js';
 
-import { useBasePageEditComponent } from '@thzero/library_client_vue3/components/basePageEdit';
+import { useBasePageEditComponent } from '@thzero/library_client_vue3/components/basePageEdit.vue';
 
 export function useBaseSettingsComponent(props, context, options) {
 	const {

@@ -1,12 +1,12 @@
 <script>
 import { onMounted, onUnmounted, ref } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useBaseComponent } from '@thzero/library_client_vue3/components/base';
+import { useBaseComponent } from '@thzero/library_client_vue3/components/base.vue';
 
-import TabSupport from '@thzero/library_client_vue3/components/support/tab';
+import TabSupport from '@thzero/library_client_vue3/components/support/tab.js';
 
 // Composition-API port of the former baseAdmin (drawer + tab support + drawer toggle event bus).
 // A consumer supplies its tabs via options.initializeTabs(tabSupport), invoked during setup so the

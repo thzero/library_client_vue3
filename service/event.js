@@ -1,6 +1,6 @@
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import EventService from '@thzero/library_client/service/event';
+import EventService from '@thzero/library_client/service/event.js';
 
 class VueEventService extends EventService {
 	emit(channel, value) {

@@ -4,12 +4,12 @@ import { ref } from 'vue';
 
 import { flushPromises } from '@vue/test-utils';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useAdminNewsBaseListingComponent } from '../components/admin/news/baseListing';
-import { useAdminUsersBaseListingComponent } from '../components/admin/users/baseListing';
+import { useAdminNewsBaseListingComponent } from '../components/admin/news/baseListing.vue';
+import { useAdminUsersBaseListingComponent } from '../components/admin/users/baseListing.vue';
 
-import { mountComposable } from './mount';
+import { mountComposable } from './mount.js';
 
 const headers = () => [ { title: 'name', key: 'name' } ];
 

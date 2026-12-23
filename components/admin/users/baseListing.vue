@@ -1,10 +1,10 @@
 <script>
 import { computed, onMounted } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useAdminBaseListingComponent } from '@thzero/library_client_vue3/components/admin/baseListing';
+import { useAdminBaseListingComponent } from '@thzero/library_client_vue3/components/admin/baseListing.vue';
 
 // The admin users listing, without its template. The app registers the store's
 // adminUsers module; the framework package supplies the table headers through

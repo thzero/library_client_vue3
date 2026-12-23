@@ -4,14 +4,14 @@ import { h } from 'vue';
 
 import { mount } from '@vue/test-utils';
 
-import { useDisplayDialogBaseComponent } from '../components/baseDisplayDialog';
-import { baseDisplayDialogBaseProps } from '../components/baseDisplayDialogProps';
-import { useBaseMarkdownComponent } from '../components/markup/baseMarkdown';
-import baseMarkdownEditor from '../components/markup/baseMarkdownEditor';
+import { useDisplayDialogBaseComponent } from '../components/baseDisplayDialog.vue';
+import { baseDisplayDialogBaseProps } from '../components/baseDisplayDialogProps.js';
+import { useBaseMarkdownComponent } from '../components/markup/baseMarkdown.vue';
+import baseMarkdownEditor from '../components/markup/baseMarkdownEditor.vue';
 
-import LibraryClientVueUtility from '../utility/index';
+import LibraryClientVueUtility from '../utility/index.js';
 
-import { mountComposable } from './mount';
+import { mountComposable } from './mount.js';
 
 const payload = '<b>x</b><img src=x onerror="alert(1)"><a href="javascript:alert(1)">y</a><script>alert(1)</script><a href="https://example.com" target="_blank" rel="noopener noreferrer">z</a>';
 

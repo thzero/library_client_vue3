@@ -2,9 +2,9 @@
 <script>
 import { computed, ref, watch } from 'vue';
 
-import LibraryCommonUtility from '@thzero/library_common/utility/index';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseConfirmationDialogComponent(props, context, options) {
 	const {

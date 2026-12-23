@@ -1,11 +1,11 @@
 <script>
 import { ref } from 'vue';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseComponent } from '../components/base';
+import { useBaseComponent } from '../components/base.vue';
 
 export function useBaseLayout(props, context, options) {
 	const serviceFeatures = LibraryClientUtility.$injector.getService(LibraryClientConstants.InjectorKeys.SERVICE_FEATURES);
