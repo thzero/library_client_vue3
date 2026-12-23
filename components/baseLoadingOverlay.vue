@@ -1,9 +1,9 @@
 <script>
 import { computed } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 // was an Options component extending base.vue, which has no default export
 export function useBaseLoadingOverlayComponent(props, context, options) {

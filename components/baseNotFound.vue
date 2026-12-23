@@ -1,9 +1,9 @@
 <script>
 import { computed } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseNotFoundComponent(props, context, options) {
 	const {

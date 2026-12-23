@@ -1,7 +1,7 @@
 <script>
 import { ref } from 'vue';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseEditComponent(props, context, options) {
 	const {

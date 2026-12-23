@@ -2,8 +2,8 @@ import { defineComponent, h } from 'vue';
 
 import { mount } from '@vue/test-utils';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
 // the services the base composables resolve through the injector
 export const services = {

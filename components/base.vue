@@ -1,12 +1,12 @@
 <script>
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import Response from '@thzero/library_common/response';
+import Response from '@thzero/library_common/response/index.js';
 
-import NotImplementedError from '@thzero/library_common/errors/notImplemented';
+import NotImplementedError from '@thzero/library_common/errors/notImplemented.js';
 
 export function useBaseComponent(props, context, options) {
 	const logger = LibraryClientUtility.$injector.getService(LibraryClientConstants.InjectorKeys.SERVICE_LOGGER);

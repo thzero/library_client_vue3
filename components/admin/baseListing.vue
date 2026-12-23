@@ -1,12 +1,12 @@
 <script>
 import { ref } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import { useBaseEditComponent } from '@thzero/library_client_vue3/components/baseEdit';
+import { useBaseEditComponent } from '@thzero/library_client_vue3/components/baseEdit.vue';
 
-import DialogSupport from '@thzero/library_client_vue3/components/support/dialog';
+import DialogSupport from '@thzero/library_client_vue3/components/support/dialog.js';
 
 export function useAdminBaseListingComponent(props, context, options) {
 	const {

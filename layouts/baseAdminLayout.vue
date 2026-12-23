@@ -1,13 +1,13 @@
 <script>
 import { computed, ref } from 'vue';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseLayout } from '@thzero/library_client_vue3/layouts/baseLayout';
+import { useBaseLayout } from '@thzero/library_client_vue3/layouts/baseLayout.vue';
 
-import DialogSupport from '@thzero/library_client_vue3/components/support/dialog';
+import DialogSupport from '@thzero/library_client_vue3/components/support/dialog.js';
 
 export function useBaseAdminLayout(props, context, options) {
 	const {

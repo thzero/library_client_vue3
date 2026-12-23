@@ -4,20 +4,20 @@ import mitt from 'mitt';
 
 import { flushPromises } from '@vue/test-utils';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseComponent } from '../components/base';
-import { useBaseAdminComponent } from '../components/baseAdmin';
-import { useBaseAuthComponent } from '../components/baseAuth';
-import { useBaseControlEditComponent } from '../components/baseControlEdit';
-import { useBaseControlEditProps } from '../components/baseControlEditProps';
-import { useDisplayDialogBaseComponent } from '../components/baseDisplayDialog';
-import { baseDisplayDialogBaseProps } from '../components/baseDisplayDialogProps';
-import { useBaseLoadingOverlayComponent } from '../components/baseLoadingOverlay';
-import { baseLoadingOverlayProps } from '../components/baseLoadingOverlayProps';
+import { useBaseComponent } from '../components/base.vue';
+import { useBaseAdminComponent } from '../components/baseAdmin.vue';
+import { useBaseAuthComponent } from '../components/baseAuth.vue';
+import { useBaseControlEditComponent } from '../components/baseControlEdit.vue';
+import { useBaseControlEditProps } from '../components/baseControlEditProps.js';
+import { useDisplayDialogBaseComponent } from '../components/baseDisplayDialog.vue';
+import { baseDisplayDialogBaseProps } from '../components/baseDisplayDialogProps.js';
+import { useBaseLoadingOverlayComponent } from '../components/baseLoadingOverlay.vue';
+import { baseLoadingOverlayProps } from '../components/baseLoadingOverlayProps.js';
 
-import { mountComposable, services } from './mount';
+import { mountComposable, services } from './mount.js';
 
 describe('useBaseComponent', () => {
 	it('initializes with no options', async () => {
@@ -237,7 +237,7 @@ describe('useDisplayDialogBaseComponent names', () => {
 
 describe('useBaseAboutComponent', () => {
 	it('titles the inquiry email from titles.contact, beside contributing', async () => {
-		const { useBaseAboutComponent } = await import('../components/baseAbout');
+		const { useBaseAboutComponent } = await import('../components/baseAbout.vue');
 		const { api } = mountComposable(useBaseAboutComponent, { options: { emails: { contributing: 'c@x', inquiry: 'i@x' } } });
 
 		// looked up titles.inquiry, which the apps never define, so the raw key showed
@@ -266,7 +266,7 @@ describe('useBaseSettingsComponent', () => {
 	it('turns every space and symbol in a gamer tag, not only the first', async () => {
 		services[LibraryClientConstants.InjectorKeys.SERVICE_STORE] = { user: null, getters: { user: { getUserSettings: () => ({}) } } };
 		try {
-			const { useBaseSettingsComponent } = await import('../components/baseSettings');
+			const { useBaseSettingsComponent } = await import('../components/baseSettings.vue');
 			const { api } = mountComposable(useBaseSettingsComponent, { options: {} });
 			api.resetAdditionalI('id');
 
@@ -284,7 +284,7 @@ describe('useBaseSettingsComponent', () => {
 	it('keeps the loaded gamer tag and stops following the display once unmounted', async () => {
 		services[LibraryClientConstants.InjectorKeys.SERVICE_STORE] = { user: null, getters: { user: { getUserSettings: () => ({ gamerTag: 'saved', gamerTagDisplay: 'shown name' }) } } };
 		try {
-			const { useBaseSettingsComponent } = await import('../components/baseSettings');
+			const { useBaseSettingsComponent } = await import('../components/baseSettings.vue');
 			const { wrapper, api } = mountComposable(useBaseSettingsComponent, { options: {} });
 			api.resetAdditionalI('id');
 			api.resetAdditionalI('id');
@@ -309,7 +309,7 @@ describe('useBaseSettingsComponent', () => {
 describe('useBaseAppComponent', () => {
 	it('stops listening for auth-refresh when unmounted', async () => {
 		LibraryClientUtility.$EventBus = mitt();
-		const { useBaseAppComponent } = await import('../components/baseApp');
+		const { useBaseAppComponent } = await import('../components/baseApp.vue');
 
 		const { wrapper } = mountComposable(useBaseAppComponent);
 		await flushPromises();
@@ -326,7 +326,7 @@ describe('useBasePrivacyComponent', () => {
 		LibraryClientUtility.$trans = {
 			t: (key, params = {}) => (key === 'strings.privacy.text1' ? 'The {url} site, {title}.' : 'App').replace(/\{(\w+)\}/g, (m, name) => params[name] ?? m)
 		};
-		const { useBasePrivacyComponent } = await import('../components/basePrivacy');
+		const { useBasePrivacyComponent } = await import('../components/basePrivacy.vue');
 		const { api } = mountComposable(useBasePrivacyComponent, { options });
 		return api.privacyMarkup.value;
 	};

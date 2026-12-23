@@ -2,14 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { flushPromises } from '@vue/test-utils';
 
-import { useBaseFormControlComponent } from '../components/form/baseFormControl';
-import { baseFormControlProps } from '../components/form/baseFormControlProps';
-import { useBaseFormDialogControlComponent } from '../components/form/baseFormDialogControl';
-import { baseFormDialogControlProps } from '../components/form/baseFormDialogControlProps';
-import { useBaseFormListingControlComponent } from '../components/form/baseFormListingControl';
-import { baseFormListingControlProps } from '../components/form/baseFormListingControlProps';
+import { useBaseFormControlComponent } from '../components/form/baseFormControl.vue';
+import { baseFormControlProps } from '../components/form/baseFormControlProps.js';
+import { useBaseFormDialogControlComponent } from '../components/form/baseFormDialogControl.vue';
+import { baseFormDialogControlProps } from '../components/form/baseFormDialogControlProps.js';
+import { useBaseFormListingControlComponent } from '../components/form/baseFormListingControl.vue';
+import { baseFormListingControlProps } from '../components/form/baseFormListingControlProps.js';
 
-import { mountComposable, validation } from './mount';
+import { mountComposable, validation } from './mount.js';
 
 const failed = async () => ({ success: false });
 

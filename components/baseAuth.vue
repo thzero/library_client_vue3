@@ -1,11 +1,11 @@
 <script>
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseAuthComponent(props, context, options) {
 	const {

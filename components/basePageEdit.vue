@@ -2,9 +2,9 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { onBeforeRouteLeave } from 'vue-router';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import { useBaseEditComponent } from './baseEdit';
+import { useBaseEditComponent } from './baseEdit.vue';
 
 export function useBasePageEditComponent(props, context, options) {
 	const {

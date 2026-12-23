@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import LibraryClientConstants from '@thzero/library_client/constants';
+import LibraryClientConstants from '@thzero/library_client/constants.js';
 
-import { useBaseAdminLayout } from '../layouts/baseAdminLayout';
-import { useBaseMainLayout } from '../layouts/baseMainLayout';
+import { useBaseAdminLayout } from '../layouts/baseAdminLayout.vue';
+import { useBaseMainLayout } from '../layouts/baseMainLayout.vue';
 
-import { mountComposable, services } from './mount';
+import { mountComposable, services } from './mount.js';
 
 // The layouts bind the loading overlay to isAuthCompleted, so a false here is an
 // overlay that never goes away.

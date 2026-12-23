@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import LibraryClientVueUtility from '../utility/index';
+import LibraryClientVueUtility from '../utility/index.js';
 
 // A translator over a flat dictionary, as vue-i18n's te and t behave: t
 // returns the key when there is no translation, and fills in {name}.

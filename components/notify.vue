@@ -1,7 +1,7 @@
 <script>
 import { ref } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
 export function useNotify(props, context, options) {
 	const notifyColor = ref(null);

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { useBasePageEditComponent } from '../components/basePageEdit';
-import VueBaseUserService from '../service/baseUser';
+import { useBasePageEditComponent } from '../components/basePageEdit.vue';
+import VueBaseUserService from '../service/baseUser.js';
 
-import { mountComposable } from './mount';
+import { mountComposable } from './mount.js';
 
 // Captures the guard the composable registers, so a test can run a navigation
 // through it without a router.

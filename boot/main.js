@@ -1,9 +1,9 @@
 import { createApp } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
-import LibraryCommonUtility from '@thzero/library_common/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import {} from '@thzero/library_common/utility/string';
+import {} from '@thzero/library_common/utility/string.js';
 
 function sameOriginPath(value) {
 	if ((typeof value !== 'string') || !value)

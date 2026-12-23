@@ -1,9 +1,9 @@
 <script>
 import { computed } from 'vue';
 
-import LibraryClientVueUtility from '../utility/index';
+import LibraryClientVueUtility from '../utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 export function useBaseCopyrightComponent(props, context) {
 	const {

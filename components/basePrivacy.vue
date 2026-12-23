@@ -1,11 +1,11 @@
 <script>
 import { computed } from 'vue';
 
-import LibraryClientUtility from '@thzero/library_client/utility/index';
+import LibraryClientUtility from '@thzero/library_client/utility/index.js';
 
-import LibraryClientVueUtility from '../utility/index';
+import LibraryClientVueUtility from '../utility/index.js';
 
-import { useBaseComponent } from './base';
+import { useBaseComponent } from './base.vue';
 
 const markdownText = (value) => String(value)
 	.replace(/&/g, '&amp;')
